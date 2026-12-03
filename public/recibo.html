@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recibo</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { $, esc, money, api, staffLogin, staffLogoutOn401, METHOD_LABEL } from '/js/common.js';
+    const id = location.pathname.split('/').pop();
+    staffLogin('caja', 'Recibo · Caja', async (token) => {
+      try {
+        const [o, cfg] = await Promise.all([api(`/api/staff/orders/${id}`, { token }), api('/api/config')]);
+        const m = (c) => money(c, o.currency);
+        $('#app').innerHTML = `
+          <div class="receipt">
+            <h1>${esc(cfg.restaurant)}</h1>
+            <p style="text-align:center">COMPROBANTE DE PAGO<br>${esc(o.receipt_number || 'PENDIENTE DE PAGO')}</p>
+            <hr>
+            <div class="row"><span>Mesa</span><strong>${o.table_number}</strong></div>
+            <div class="row"><span>Pedido</span><span>#${o.daily_number}</span></div>
+            <div class="row"><span>Fecha</span><span>${new Date(o.created_at).toLocaleString('es-ES')}</span></div>
+            <hr>
+            ${o.items.map((i) => `<div class="row"><span>${i.quantity} × ${esc(i.name)}</span><span>${m(i.quantity * i.unit_price_cents)}</span></div>`).join('')}
+            <hr>
+            <div class="row"><strong>TOTAL</strong><strong>${m(o.total_cents)}</strong></div>
+            <div class="row"><span>Forma de pago</span><span>${METHOD_LABEL[o.payment_method]}</span></div>
+            ${o.paid_at ? `<div class="row"><span>Pagado</span><span>${new Date(o.paid_at).toLocaleString('es-ES')}</span></div>` : ''}
+            ${o.stripe_payment_intent ? `<div class="row"><span>Ref. Stripe</span><span style="word-break:break-all">${esc(o.stripe_payment_intent)}</span></div>` : ''}
+            <div class="row"><span>Confirmado por</span><span>${o.confirmed_by === 'caja' ? 'Caja' : o.confirmed_by === 'stripe' ? 'Stripe' : '—'}</span></div>
+            <hr>
+            <p style="text-align:center">¡Gracias por su visita!</p>
+          </div>
+          <p class="no-print" style="text-align:center"><button class="btn btn-primary" onclick="print()">Imprimir</button></p>`;
+      } catch (err) {
+        staffLogoutOn401('caja')(err);
+      }
+    });
+  </script>
+</body>
+</html>

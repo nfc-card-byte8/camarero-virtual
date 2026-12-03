@@ -1,0 +1,23 @@
+{
+  "name": "camarero-virtual",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Camarero virtual: carta por NFC, pedidos por mesa, pago con Stripe o efectivo, panel de Caja, pantalla de Cocina y avisos al camarero en tiempo real.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1",
+    "stripe": "^23.2.0"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}

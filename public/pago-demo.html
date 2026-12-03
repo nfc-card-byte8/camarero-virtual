@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pago de prueba</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="login card" style="margin-top:10vh">
+    <h1>Pago de prueba</h1>
+    <p class="muted">Stripe no está configurado (falta <code>STRIPE_SECRET_KEY</code>), así que este pago es <strong>simulado</strong>. Con la clave de Stripe aquí se abriría Stripe Checkout.</p>
+    <p id="info"></p>
+    <button class="btn btn-primary" id="pay">Simular pago correcto</button>
+    <button class="btn" id="cancel">Cancelar</button>
+  </main>
+  <script type="module">
+    import { $, api, money } from '/js/common.js';
+    const p = new URLSearchParams(location.search);
+    const order = p.get('order');
+    const t = p.get('t');
+    const back = `/m/${encodeURIComponent(t)}`;
+    api(`/api/t/${encodeURIComponent(t)}/orders?ids=${order}`).then(([o]) => {
+      if (o) $('#info').textContent = `Pedido #${o.number} · Mesa ${o.table} · ${money(o.total_cents, o.currency)}`;
+    });
+    $('#pay').onclick = async () => {
+      await api(`/api/t/${encodeURIComponent(t)}/orders/${order}/demo-pay`, { method: 'POST' });
+      location.href = `${back}?paid=${order}`;
+    };
+    $('#cancel').onclick = () => (location.href = `${back}?cancelled=${order}`);
+  </script>
+</body>
+</html>
