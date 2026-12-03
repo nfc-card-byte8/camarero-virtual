@@ -73,7 +73,8 @@ export function createApp({ env = process.env, db = openDb(env.DB_FILE) } = {}) 
       next(err);
     }
   };
-  const baseUrl = (req) => (env.PUBLIC_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
+  // RENDER_EXTERNAL_URL lo pone Render automáticamente con la URL pública del servicio.
+  const baseUrl = (req) => (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL || `${req.protocol}://${req.get('host')}`).replace(/\/$/, '');
   const requireRole =
     (...roles) =>
     (req, _res, next) => {
@@ -310,6 +311,7 @@ export function createApp({ env = process.env, db = openDb(env.DB_FILE) } = {}) 
   );
 
   // ---------- Páginas ----------
+  app.get('/healthz', (_req, res) => res.json({ ok: true }));
   app.get('/m/:token', (_req, res) => res.sendFile(resolve(PUBLIC_DIR, 'cliente.html')));
   app.get('/caja', (_req, res) => res.sendFile(resolve(PUBLIC_DIR, 'caja.html')));
   app.get('/caja/reporte', (_req, res) => res.sendFile(resolve(PUBLIC_DIR, 'reporte.html')));
@@ -333,14 +335,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { http, auth, payments, service } = createApp();
   const port = Number(process.env.PORT || 3000);
   http.listen(port, () => {
-    const base = process.env.PUBLIC_URL || `http://localhost:${port}`;
+    const base = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || `http://localhost:${port}`;
     console.log(`\nCamarero Virtual escuchando en ${base}`);
     console.log(`  Caja:      ${base}/caja`);
     console.log(`  Cocina:    ${base}/cocina`);
     console.log(`  Camarero:  ${base}/camarero`);
     console.log(`  Mesa 1:    ${base}/m/${service.listTables()[0]?.token}`);
     if (auth.usingDevPins) console.log('  ⚠ PINs de desarrollo: caja 1111, cocina 2222, camarero 3333');
-    if (payments.demo) console.log('  ⚠ Sin STRIPE_SECRET_KEY: pago con tarjeta en MODO DEMO (simulado)');
+    if (payments.demo && process.env.NODE_ENV === 'production') console.log('  ⚠ DEMO_PAYMENTS=true: el pago con tarjeta es SIMULADO. Quítalo y pon STRIPE_SECRET_KEY para cobrar de verdad');
+    else if (payments.demo) console.log('  ⚠ Sin STRIPE_SECRET_KEY: pago con tarjeta en MODO DEMO (simulado)');
     else if (!payments.stripe) console.log('  ⚠ Sin STRIPE_SECRET_KEY: solo pago en efectivo');
   });
 }

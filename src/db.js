@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { randomBytes } from 'node:crypto';
+import { createHmac, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -109,12 +109,23 @@ export function tx(db, fn) {
   }
 }
 
+export function tableToken(number, secret = process.env.TABLE_SECRET) {
+  if (!secret) return randomBytes(9).toString('base64url');
+  return createHmac('sha256', secret).update(`mesa-${number}`).digest('base64url').slice(0, 12);
+}
+
 function seed(db) {
   const tableCount = Number(process.env.TABLE_COUNT || 12);
-  const existing = db.prepare('SELECT COUNT(*) AS n FROM tables').get().n;
-  if (existing < tableCount) {
-    const insert = db.prepare('INSERT OR IGNORE INTO tables (number, token) VALUES (?, ?)');
-    for (let n = 1; n <= tableCount; n++) insert.run(n, randomBytes(9).toString('base64url'));
+  const insert = db.prepare('INSERT OR IGNORE INTO tables (number, token) VALUES (?, ?)');
+  for (let n = 1; n <= tableCount; n++) insert.run(n, tableToken(n));
+  // Con TABLE_SECRET los códigos de mesa son siempre los mismos aunque se borre la base de datos,
+  // así las tarjetas NFC ya grabadas siguen funcionando.
+  if (process.env.TABLE_SECRET) {
+    const update = db.prepare('UPDATE tables SET token = ? WHERE number = ? AND token != ?');
+    for (const { number } of db.prepare('SELECT number FROM tables').all()) {
+      const token = tableToken(number);
+      update.run(token, number, token);
+    }
   }
 
   const hasMenu = db.prepare('SELECT COUNT(*) AS n FROM menu_items').get().n > 0;
