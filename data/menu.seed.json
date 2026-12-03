@@ -1,0 +1,95 @@
+{
+  "categories": [
+    {
+      "slug": "entrantes",
+      "name": { "es": "Entrantes", "en": "Starters", "de": "Vorspeisen", "fr": "Entrées", "it": "Antipasti" },
+      "items": [
+        {
+          "slug": "croquetas",
+          "price_cents": 850,
+          "name": { "es": "Croquetas de jamón", "en": "Ham croquettes", "de": "Schinkenkroketten", "fr": "Croquettes au jambon", "it": "Crocchette di prosciutto" },
+          "description": { "es": "8 unidades, caseras", "en": "8 pieces, homemade", "de": "8 Stück, hausgemacht", "fr": "8 pièces, faites maison", "it": "8 pezzi, fatte in casa" }
+        },
+        {
+          "slug": "patatas-bravas",
+          "price_cents": 650,
+          "name": { "es": "Patatas bravas", "en": "Patatas bravas", "de": "Patatas bravas", "fr": "Patatas bravas", "it": "Patatas bravas" },
+          "description": { "es": "Con salsa brava y alioli", "en": "With spicy sauce and aioli", "de": "Mit scharfer Soße und Aioli", "fr": "Avec sauce piquante et aïoli", "it": "Con salsa piccante e aioli" }
+        },
+        {
+          "slug": "ensalada-mixta",
+          "price_cents": 900,
+          "name": { "es": "Ensalada mixta", "en": "Mixed salad", "de": "Gemischter Salat", "fr": "Salade composée", "it": "Insalata mista" },
+          "description": { "es": "Lechuga, tomate, cebolla, atún y huevo", "en": "Lettuce, tomato, onion, tuna and egg", "de": "Salat, Tomate, Zwiebel, Thunfisch und Ei", "fr": "Laitue, tomate, oignon, thon et œuf", "it": "Lattuga, pomodoro, cipolla, tonno e uovo" }
+        }
+      ]
+    },
+    {
+      "slug": "principales",
+      "name": { "es": "Principales", "en": "Main courses", "de": "Hauptgerichte", "fr": "Plats principaux", "it": "Secondi piatti" },
+      "items": [
+        {
+          "slug": "paella-mixta",
+          "price_cents": 1600,
+          "name": { "es": "Paella mixta", "en": "Mixed paella", "de": "Gemischte Paella", "fr": "Paella mixte", "it": "Paella mista" },
+          "description": { "es": "Pollo y marisco (por persona)", "en": "Chicken and seafood (per person)", "de": "Huhn und Meeresfrüchte (pro Person)", "fr": "Poulet et fruits de mer (par personne)", "it": "Pollo e frutti di mare (a persona)" }
+        },
+        {
+          "slug": "entrecot",
+          "price_cents": 2200,
+          "name": { "es": "Entrecot a la brasa", "en": "Grilled entrecôte", "de": "Gegrilltes Entrecôte", "fr": "Entrecôte grillée", "it": "Entrecôte alla brace" },
+          "description": { "es": "Con patatas y pimientos", "en": "With potatoes and peppers", "de": "Mit Kartoffeln und Paprika", "fr": "Avec pommes de terre et poivrons", "it": "Con patate e peperoni" }
+        },
+        {
+          "slug": "lubina",
+          "price_cents": 1900,
+          "name": { "es": "Lubina a la plancha", "en": "Grilled sea bass", "de": "Gegrillter Wolfsbarsch", "fr": "Bar grillé", "it": "Branzino alla piastra" },
+          "description": { "es": "Con verduras de temporada", "en": "With seasonal vegetables", "de": "Mit saisonalem Gemüse", "fr": "Avec légumes de saison", "it": "Con verdure di stagione" }
+        }
+      ]
+    },
+    {
+      "slug": "postres",
+      "name": { "es": "Postres", "en": "Desserts", "de": "Desserts", "fr": "Desserts", "it": "Dolci" },
+      "items": [
+        {
+          "slug": "tarta-queso",
+          "price_cents": 600,
+          "name": { "es": "Tarta de queso", "en": "Cheesecake", "de": "Käsekuchen", "fr": "Gâteau au fromage", "it": "Torta al formaggio" }
+        },
+        {
+          "slug": "crema-catalana",
+          "price_cents": 550,
+          "name": { "es": "Crema catalana", "en": "Crema catalana", "de": "Crema catalana", "fr": "Crème catalane", "it": "Crema catalana" }
+        }
+      ]
+    },
+    {
+      "slug": "bebidas",
+      "name": { "es": "Bebidas", "en": "Drinks", "de": "Getränke", "fr": "Boissons", "it": "Bevande" },
+      "items": [
+        {
+          "slug": "agua",
+          "price_cents": 250,
+          "name": { "es": "Agua mineral", "en": "Mineral water", "de": "Mineralwasser", "fr": "Eau minérale", "it": "Acqua minerale" },
+          "description": { "es": "50 cl", "en": "50 cl", "de": "50 cl", "fr": "50 cl", "it": "50 cl" }
+        },
+        {
+          "slug": "cana",
+          "price_cents": 300,
+          "name": { "es": "Caña de cerveza", "en": "Small draught beer", "de": "Kleines Bier vom Fass", "fr": "Demi de bière", "it": "Birra alla spina piccola" }
+        },
+        {
+          "slug": "copa-vino",
+          "price_cents": 400,
+          "name": { "es": "Copa de vino tinto", "en": "Glass of red wine", "de": "Glas Rotwein", "fr": "Verre de vin rouge", "it": "Calice di vino rosso" }
+        },
+        {
+          "slug": "refresco",
+          "price_cents": 280,
+          "name": { "es": "Refresco", "en": "Soft drink", "de": "Erfrischungsgetränk", "fr": "Soda", "it": "Bibita" }
+        }
+      ]
+    }
+  ]
+}

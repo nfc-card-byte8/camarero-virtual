@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Carta</title>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <header class="c-header">
+    <div class="brand"><span id="restaurant">…</span><small id="tableLabel"></small></div>
+    <select id="lang" aria-label="Idioma / Language"></select>
+  </header>
+  <div class="c-tabs" role="tablist">
+    <button role="tab" id="tabMenu" aria-selected="true"></button>
+    <button role="tab" id="tabOrders" aria-selected="false"></button>
+  </div>
+  <main class="c-main" id="app"></main>
+  <div class="c-bottom" id="bottom">
+    <button class="btn btn-primary btn-block cartbar hidden" id="cartBar"></button>
+    <button class="btn btn-block waiter-btn" id="waiterBtn"></button>
+  </div>
+  <script type="module" src="/js/cliente.js"></script>
+</body>
+</html>
