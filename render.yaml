@@ -1,0 +1,55 @@
+# Despliegue en Render (https://render.com) con un clic: ver "Publicar en Render" en el README.
+#
+# Plan gratuito: el servicio se duerme tras 15 min sin visitas (la primera visita tarda ~1 min)
+# y al dormirse o redesplegar se BORRAN los pedidos y el reporte. Los links de las mesas NO cambian
+# (dependen de TABLE_SECRET). Para uso real cambia a plan "starter" y descomenta el disco.
+services:
+  - type: web
+    name: camarero-virtual
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: TIMEZONE
+        value: Europe/Madrid
+      - key: CURRENCY
+        value: eur
+      - key: TABLE_COUNT
+        value: "12"
+      - key: RESTAURANT_NAME
+        sync: false
+      # Secretos generados por Render
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: TABLE_SECRET
+        generateValue: true
+      # PINs del personal: Render los pide al crear el servicio
+      - key: CAJA_PIN
+        sync: false
+      - key: COCINA_PIN
+        sync: false
+      - key: CAMARERO_PIN
+        sync: false
+      # Stripe en modo test (sk_test_...). Puede dejarse vacío al principio.
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      # Pago con tarjeta simulado mientras no haya clave de Stripe. Ponlo a "false" para cobrar de verdad.
+      - key: DEMO_PAYMENTS
+        value: "true"
+    # Solo en planes de pago: guarda la base de datos entre reinicios.
+    # disk:
+    #   name: datos
+    #   mountPath: /var/data
+    #   sizeGB: 1
+    # y añade en envVars:  - key: DB_FILE  value: /var/data/camarero.db

@@ -101,14 +101,29 @@ Prueban de punta a punta el pago con tarjeta, el pago en efectivo, la llamada al
 | `TABLE_COUNT` | Mesas a crear (12) |
 | `CAJA_PIN`, `COCINA_PIN`, `CAMARERO_PIN` | PINs del personal |
 | `SESSION_SECRET` | Secreto para las sesiones del personal |
+| `TABLE_SECRET` | Hace que los links de las mesas sean siempre los mismos |
+| `DEMO_PAYMENTS` | `true` permite el pago simulado en producción mientras no haya Stripe |
 | `STRIPE_SECRET_KEY` | Clave secreta de Stripe (`sk_test_...` en pruebas) |
 | `STRIPE_WEBHOOK_SECRET` | Secreto del webhook de Stripe |
 | `DB_FILE` | Ruta del archivo SQLite |
 | `TRUST_PROXY` | Ponlo a `1` detrás de un proxy (Render, Railway, Nginx…) |
 
-## Despliegue
+## Publicar en Render
 
-Cualquier servicio que ejecute Node con disco persistente sirve (Render, Railway, Fly.io, un VPS). Necesita HTTPS para Stripe y para que los móviles abran la URL de la tarjeta sin avisos. Guarda `data/camarero.db` en un volumen persistente.
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/nfc-card-byte8/camarero-virtual)
+
+1. Pulsa el botón de arriba e inicia sesión en Render (puedes entrar con tu cuenta de GitHub).
+2. Render lee `render.yaml` y te pide los valores que faltan: los PINs de Caja, Cocina y Camarero (obligatorios), el nombre del restaurante y, si ya las tienes, las claves de Stripe test. Las claves de Stripe pueden quedar vacías: mientras tanto el pago con tarjeta es simulado (`DEMO_PAYMENTS=true`).
+3. Pulsa **Apply / Deploy Blueprint** y espera a que termine (2–3 minutos).
+4. Tu sistema queda en `https://<nombre-del-servicio>.onrender.com`: `/caja`, `/cocina`, `/camarero`, `/caja/reporte`. Los links de cada mesa salen en Caja → **Mesas / NFC**.
+
+**Plan gratuito:** el servicio se duerme tras 15 minutos sin visitas (la siguiente visita tarda alrededor de un minuto) y al dormirse o redesplegar se borran los pedidos y el reporte. Los links de las mesas se mantienen gracias a `TABLE_SECRET`, así que las tarjetas NFC grabadas siguen valiendo. Para usarlo de verdad en el restaurante, cambia el servicio a un plan de pago (siempre encendido) y añade un disco persistente como se indica al final de `render.yaml`.
+
+**Para cobrar con Stripe:** pon `STRIPE_SECRET_KEY` en Render (Environment), crea el webhook `https://<tu-servicio>.onrender.com/api/stripe/webhook` en Stripe, copia su `whsec_...` en `STRIPE_WEBHOOK_SECRET` y pon `DEMO_PAYMENTS` a `false`.
+
+## Otros despliegues
+
+Cualquier servicio que ejecute Node con disco persistente sirve (Railway, Fly.io, un VPS). Necesita HTTPS para Stripe y para que los móviles abran la URL de la tarjeta sin avisos. Guarda `data/camarero.db` en un volumen persistente y define `TABLE_SECRET` para que los links de las mesas no cambien.
 
 ## Próximos pasos posibles
 

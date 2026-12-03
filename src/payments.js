@@ -10,8 +10,9 @@ export function createPayments(env = process.env) {
 
   return {
     stripe: !!stripe,
-    // El modo demo nunca se activa en producción: sin Stripe, solo se acepta efectivo.
-    demo: !stripe && env.NODE_ENV !== 'production',
+    // Sin Stripe: en desarrollo hay pago simulado. En producción solo si DEMO_PAYMENTS=true
+    // (para probar el sistema publicado); si no, solo se acepta efectivo.
+    demo: !stripe && (env.NODE_ENV !== 'production' || env.DEMO_PAYMENTS === 'true'),
     get cardAvailable() {
       return this.stripe || this.demo;
     },
@@ -19,7 +20,7 @@ export function createPayments(env = process.env) {
     async createCheckout({ order, table, lang, baseUrl }) {
       const back = `${baseUrl}/m/${encodeURIComponent(table.token)}`;
       if (!stripe) {
-        if (env.NODE_ENV === 'production') throw new Error('Stripe no configurado');
+        if (env.NODE_ENV === 'production' && env.DEMO_PAYMENTS !== 'true') throw new Error('Stripe no configurado');
         return { id: null, url: `${baseUrl}/pago-demo.html?order=${order.id}&t=${encodeURIComponent(table.token)}` };
       }
       const session = await stripe.checkout.sessions.create({
